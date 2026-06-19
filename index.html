@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>埼玉県 高校HP一覧（東上線 坂戸〜朝霞）</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --surface:#eef1f5;
+    --ink:#1f2933; --sub:#5f6b78; --hint:#97a1ad;
+    --line:rgba(20,28,40,.09); --line2:rgba(20,28,40,.16);
+    --pub-bg:#e6f1fb; --pub-fg:#0c447c;
+    --pri-bg:#faeeda; --pri-fg:#854f0b;
+    --nat-bg:#eeedfe; --nat-fg:#3c3489;
+    --focus:rgba(55,138,221,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15171c; --card:#1e222a; --surface:#272c35;
+      --ink:#e7eaef; --sub:#9aa4b1; --hint:#69727e;
+      --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+      --pub-bg:#10283f; --pub-fg:#85b7eb;
+      --pri-bg:#372810; --pri-fg:#ef9f27;
+      --nat-bg:#241f38; --nat-fg:#afa9ec;
+      --focus:rgba(133,183,235,.35);
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.6; padding:26px 16px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  .top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
+  h1{margin:0; font-size:1.5rem; font-weight:500; letter-spacing:.01em;}
+  .sub{margin:3px 0 0; font-size:.82rem; color:var(--sub);}
+  .count-pill{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; color:var(--sub);
+    background:var(--surface); padding:6px 12px; border-radius:999px; white-space:nowrap;}
+  .searchbox{position:relative; margin-bottom:14px;}
+  .searchbox svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--hint);}
+  .search{width:100%; padding:12px 14px 12px 40px; font-size:.95rem; color:var(--ink);
+    background:var(--card); border:1px solid var(--line); border-radius:11px; outline:none;}
+  .search:focus{border-color:transparent; box-shadow:0 0 0 3px var(--focus);}
+  .frow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;}
+  .flabel{font-size:.76rem; color:var(--hint); margin-right:2px; min-width:34px;}
+  .chip{border:1px solid var(--line); background:var(--card); color:var(--ink);
+    padding:6px 13px; border-radius:999px; font-size:.82rem; cursor:pointer; transition:.13s;}
+  .chip:hover{border-color:var(--line2);}
+  .chip.active{background:var(--ink); border-color:var(--ink); color:var(--card);}
+  .count{font-size:.78rem; color:var(--hint); margin:14px 0 10px;}
+  #rows{display:flex; flex-direction:column; gap:8px;}
+  .row{display:flex; align-items:center; gap:13px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 15px; transition:.13s;}
+  .row:hover{border-color:var(--line2);}
+  .ico{width:36px; height:36px; flex:none; border-radius:9px; background:var(--surface);
+    display:flex; align-items:center; justify-content:center; color:var(--sub);}
+  .meta{flex:1; min-width:0;}
+  .name{margin:0; font-size:.95rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .loc{margin:2px 0 0; font-size:.76rem; color:var(--hint); display:flex; align-items:center; gap:4px;}
+  .badge{flex:none; font-size:.72rem; font-weight:500; padding:3px 11px; border-radius:999px; white-space:nowrap;}
+  .b-pub{background:var(--pub-bg); color:var(--pub-fg);}
+  .b-pri{background:var(--pri-bg); color:var(--pri-fg);}
+  .b-nat{background:var(--nat-bg); color:var(--nat-fg);}
+  .hp{flex:none; display:inline-flex; align-items:center; gap:4px; font-size:.78rem; font-weight:500;
+    padding:7px 13px; border-radius:9px; border:1px solid var(--line2); text-decoration:none; color:var(--ink); white-space:nowrap;}
+  .hp:hover{background:var(--surface);}
+  .empty{text-align:center; color:var(--hint); padding:34px; display:none;}
+  footer{margin-top:22px; font-size:.73rem; color:var(--hint); line-height:1.8;}
+  @media(max-width:560px){
+    .loc-extra{display:none;}
+    .hp span{display:none;}
+    .hp{padding:7px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <h1>埼玉県 高校HP一覧</h1>
+      <p class="sub">東武東上線 坂戸〜朝霞エリア・7市 ／ 全日制（公立・私立・国立）</p>
+    </div>
+    <span class="count-pill">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4Z"/><path d="M6 10.6V16c0 1 2.7 2 6 2s6-1 6-2v-5.4"/></svg>
+      全27校
+    </span>
+  </div>
+
+  <div class="searchbox">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" class="search" type="search" placeholder="学校名・市・駅で絞り込み（例：川越、坂戸、本川越）">
+  </div>
+
+  <div class="frow">
+    <span class="flabel">市</span>
+    <button class="chip active" data-type="city" data-val="all">すべて</button>
+    <button class="chip" data-type="city" data-val="坂戸市">坂戸</button>
+    <button class="chip" data-type="city" data-val="鶴ヶ島市">鶴ヶ島</button>
+    <button class="chip" data-type="city" data-val="川越市">川越</button>
+    <button class="chip" data-type="city" data-val="ふじみ野市">ふじみ野</button>
+    <button class="chip" data-type="city" data-val="富士見市">富士見</button>
+    <button class="chip" data-type="city" data-val="志木市">志木</button>
+    <button class="chip" data-type="city" data-val="朝霞市">朝霞</button>
+  </div>
+  <div class="frow">
+    <span class="flabel">区分</span>
+    <button class="chip active" data-type="kind" data-val="all">すべて</button>
+    <button class="chip" data-type="kind" data-val="公立">公立</button>
+    <button class="chip" data-type="kind" data-val="私立">私立</button>
+    <button class="chip" data-type="kind" data-val="国立">国立</button>
+  </div>
+
+  <p class="count" id="count"></p>
+
+  <div id="rows"></div>
+  <div class="empty" id="empty">該当する高校がありません</div>
+
+  <footer>
+    ※「区分」の公立は県立・市立を含みます。<br>
+    ※「最寄り駅」は目安です（バス利用の学校もあります）。必要に応じて編集してください。<br>
+    ※ 霞ヶ関高等学校（川越市）は通信制のみのため本一覧から除外しています。<br>
+    収録範囲：坂戸市・鶴ヶ島市・川越市・ふじみ野市・富士見市・志木市・朝霞市の全日制高校。
+  </footer>
+</div>
+
+<script>
+const schools = [
+  {name:"埼玉県立坂戸高等学校", kind:"公立", city:"坂戸市", station:"北坂戸駅（東上線）", url:"https://sakado-h.spec.ed.jp/"},
+  {name:"埼玉県立坂戸西高等学校", kind:"公立", city:"坂戸市", station:"一本松駅（越生線）", url:"https://sw-h.spec.ed.jp/"},
+  {name:"筑波大学附属坂戸高等学校", kind:"国立", city:"坂戸市", station:"北坂戸駅（東上線）", url:"https://www.sakado-s.tsukuba.ac.jp/"},
+  {name:"山村国際高等学校", kind:"私立", city:"坂戸市", station:"坂戸駅（東上線）", url:"https://www.yamamurakokusai.ed.jp/"},
+  {name:"埼玉県立鶴ヶ島清風高等学校", kind:"公立", city:"鶴ヶ島市", station:"鶴ヶ島駅（東上線）", url:"https://tseifu-h.spec.ed.jp/"},
+  {name:"川越市立川越高等学校", kind:"公立", city:"川越市", station:"川越駅（東上線・川越線）", url:"https://www.city.kawagoe.saitama.jp/kosodate/shugaku/1005846/index.html"},
+  {name:"埼玉県立川越高等学校", kind:"公立", city:"川越市", station:"本川越駅（西武新宿線）", url:"https://kawagoe-h.spec.ed.jp/"},
+  {name:"埼玉県立川越工業高等学校", kind:"公立", city:"川越市", station:"本川越駅（西武新宿線）", url:"https://kawagoe-th.spec.ed.jp/"},
+  {name:"埼玉県立川越女子高等学校", kind:"公立", city:"川越市", station:"川越市駅（東上線）", url:"https://kawagoejoshi-h.spec.ed.jp/"},
+  {name:"埼玉県立川越総合高等学校", kind:"公立", city:"川越市", station:"的場駅（川越線）", url:"https://kawagoesogo-h.spec.ed.jp/"},
+  {name:"埼玉県立川越西高等学校", kind:"公立", city:"川越市", station:"的場駅（川越線）", url:"https://kawagoenishi-h.spec.ed.jp/"},
+  {name:"埼玉県立川越初雁高等学校", kind:"公立", city:"川越市", station:"本川越駅（西武新宿線）", url:"https://kawagoehatsukari-h.spec.ed.jp/"},
+  {name:"埼玉県立川越南高等学校", kind:"公立", city:"川越市", station:"南大塚駅（西武新宿線）", url:"https://kawagoeminami-h.spec.ed.jp/"},
+  {name:"川越東高等学校", kind:"私立", city:"川越市", station:"川越駅（東上線・川越線）", url:"https://www.kawagoehigashi.ed.jp/"},
+  {name:"秀明高等学校", kind:"私立", city:"川越市", station:"笠幡駅（川越線）", url:"https://shumei.ac.jp/hs/"},
+  {name:"城西大学付属川越高等学校", kind:"私立", city:"川越市", station:"川越駅（バス）", url:"https://www.k-josai.ed.jp/"},
+  {name:"城北埼玉高等学校", kind:"私立", city:"川越市", station:"南古谷駅（川越線）", url:"https://www.johokusaitama.ac.jp/"},
+  {name:"東邦音楽大学附属東邦第二高等学校", kind:"私立", city:"川越市", station:"霞ヶ関駅（東上線）", url:"https://www.toho-music.ac.jp/highschool2/"},
+  {name:"星野高等学校", kind:"私立", city:"川越市", station:"川越駅・本川越駅", url:"https://www.hoshino.ac.jp/"},
+  {name:"山村学園高等学校", kind:"私立", city:"川越市", station:"本川越駅（西武新宿線）", url:"https://www.yamamuragakuen.ed.jp/"},
+  {name:"埼玉県立ふじみ野高等学校", kind:"公立", city:"ふじみ野市", station:"上福岡駅（東上線）", url:"https://fujimino-h.spec.ed.jp/"},
+  {name:"埼玉県立富士見高等学校", kind:"公立", city:"富士見市", station:"みずほ台駅（東上線）", url:"https://fujimi-h.spec.ed.jp/"},
+  {name:"埼玉県立志木高等学校", kind:"公立", city:"志木市", station:"志木駅（東上線）", url:"https://shiki-h.spec.ed.jp/"},
+  {name:"慶應義塾志木高等学校", kind:"私立", city:"志木市", station:"志木駅（東上線）", url:"https://www.shiki.keio.ac.jp/"},
+  {name:"細田学園高等学校", kind:"私立", city:"志木市", station:"志木駅（東上線）", url:"https://www.hosodagakuen.jp/"},
+  {name:"埼玉県立朝霞高等学校", kind:"公立", city:"朝霞市", station:"朝霞駅（東上線）", url:"https://asaka-h.spec.ed.jp/"},
+  {name:"埼玉県立朝霞西高等学校", kind:"公立", city:"朝霞市", station:"朝霞駅（東上線）", url:"https://asakanishi-h.spec.ed.jp/"},
+];
+
+const badgeClass = {"公立":"b-pub","私立":"b-pri","国立":"b-nat"};
+const ICON_SCHOOL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4Z"/><path d="M6 10.6V16c0 1 2.7 2 6 2s6-1 6-2v-5.4"/><path d="M22 9v5"/></svg>';
+const ICON_PIN = '<svg class="loc-extra" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+const ICON_EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+let fCity = "all", fKind = "all", fText = "";
+const rowsEl = document.getElementById("rows");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+
+function render(){
+  const q = fText.trim();
+  const list = schools.filter(s=>{
+    if(fCity!=="all" && s.city!==fCity) return false;
+    if(fKind!=="all" && s.kind!==fKind) return false;
+    if(q && !(s.name+s.city+s.station+s.kind).includes(q)) return false;
+    return true;
+  });
+  rowsEl.innerHTML = list.map(s=>`
+    <div class="row">
+      <div class="ico">${ICON_SCHOOL}</div>
+      <div class="meta">
+        <p class="name">${s.name}</p>
+        <p class="loc">${ICON_PIN}${s.city} ・ ${s.station}</p>
+      </div>
+      <span class="badge ${badgeClass[s.kind]}">${s.kind}</span>
+      <a class="hp" href="${s.url}" target="_blank" rel="noopener"><span>公式HP</span>${ICON_EXT}</a>
+    </div>`).join("");
+  countEl.textContent = `${list.length} 校を表示中（全${schools.length}校）`;
+  emptyEl.style.display = list.length ? "none" : "block";
+}
+
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const type = btn.dataset.type;
+    document.querySelectorAll(`.chip[data-type="${type}"]`).forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    if(type==="city") fCity = btn.dataset.val; else fKind = btn.dataset.val;
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input", e=>{ fText = e.target.value; render(); });
+
+render();
+</script>
+</body>
+</html>
